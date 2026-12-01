@@ -15,7 +15,6 @@ args <- cli_args(required = c("dds", "de_table", "fgsea", "outdir"),
                  input_files = c("dds", "de_table", "fgsea"))
 
 library(DESeq2)
-library(limma)
 library(pheatmap)
 
 tab_dir <- file.path(args$outdir, "tables")

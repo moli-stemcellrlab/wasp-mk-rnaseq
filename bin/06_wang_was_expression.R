@@ -66,7 +66,6 @@ meta <- data.frame(row.names = colnames(counts),
 
 mk <- CreateSeuratObject(counts = as(counts, "dgCMatrix"), meta.data = meta,
                          project = "Wang2021_MK")
-Idents(mk) <- "cluster"
 mk <- NormalizeData(mk)
 
 

@@ -20,7 +20,6 @@ library(ggplot2)
 library(dplyr)
 library(patchwork)
 
-source(file.path(bin_dir, "palette.R"))
 source(file.path(bin_dir, "figure_style.R"))
 
 set.seed(as.integer(args$seed))
@@ -207,8 +206,10 @@ cat("\nCytoskeleton GO terms up in KO:", nrow(cytoskeleton_res), "significant,",
     length(cytoskeleton_main), "after collapsing; top 5 kept:\n")
 print(cytoskeleton_top)
 
-## Gene sets for Fig. S4A, grouped by theme. Autophagy & cell death lists the
-## strongest terms of that theme; Cytoskeleton uses the five terms chosen above.
+## Gene sets for Fig. S4A, grouped by theme. Autophagy & cell death takes the
+## strongest terms of that theme rather than only negative regulators of
+## apoptosis, since positive and negative regulation are both enriched in KO.
+## Cytoskeleton uses the five terms chosen above.
 category_pathways <- tibble::tribble(
   ~direction, ~theme,                      ~pathway,
   "WT",       "Mitochondrial",             "GOBP_MITOCHONDRIAL_TRANSLATIONAL_TERMINATION",

@@ -22,7 +22,7 @@ subpopulations described by Wang et al. 2021 (Cell Stem Cell,
 | `bin/04_wang_benchmark.R` | Fig. 4F Wang et al. subcluster NES (`04_wang_nes_lollipop`) | `04_wang_fgsea.csv` |
 | `bin/05_wang_rhoa_rock_gsea.R` | Fig. 4G ROCK activation across MK1-MK6 (`05_wang_rock_activation_lollipop`); Fig. S4E RhoA sets (`05_wang_rhoa_lollipop_supp`) | `05_rhoa_rock_gsea_results.csv`, `05_rhoa_rock_gene_sets.csv` |
 | `bin/06_wang_was_expression.R` | Fig. S4D WAS expression across MK1-MK6 (`06_wang_WAS_vlnplot`) | `06_wang_WAS_by_cluster.csv` |
-| `bin/parse_wang_supplement.R` | (none) | Downloads Wang et al. Tables S2C and S3D as CSV, in `reference/wang_2021/` |
+| `bin/parse_wang_supplement.R` | (none) | Wang et al. Tables S2C and S3D as CSV, read from the supplementary workbooks, in `reference/wang_2021/` |
 
 Tables go to `results/tables/`. Figures are written to `results/figs/` twice: a 300 dpi PNG
 and a vector PDF. 
@@ -102,7 +102,9 @@ Results go to `results/` (output directory can be changed by passing a fourth ar
 
 - The three scripts that run fgsea (`02_pathways.R`, `04_wang_benchmark.R` and
   `05_wang_rhoa_rock_gsea.R`) take a `--seed`; `run_all.sh` passes 42, or the `SEED`
-  environment variable if set. The other steps use no random numbers.
+  environment variable if set. The other steps need no seed: their only random steps (label
+  placement in `01_deseq2.R`, point jitter in `06_wang_was_expression.R`) use a seed fixed
+  in the code.
 - In `02_pathways.R` the fgsea run and both `collapsePathways()` calls draw from one random
   stream in order, so the Fig. S4A category bars depend on the calls before them.
 - Gene sets are MSigDB v2026.1 through msigdbr 26.1.1; checksums of the downloaded files are in
@@ -119,10 +121,10 @@ Results go to `results/` (output directory can be changed by passing a fourth ar
   the volcano plot (Fig. 4C) can sit slightly differently, and a few pixels moved in Fig. 4B
   and 4E. The other panels, and the tables from `05_wang_rhoa_rock_gsea.R` and
   `06_wang_was_expression.R`, were byte-identical.
-- The PNG is the reference rendering. Its text is set in Liberation Sans, which has the same
-  character widths as Arial. In the PDF, text is set in whatever font fontconfig substitutes for
-  Arial (on Linux with the URW base 35 fonts installed, Nimbus Sans), which has the same widths,
-  so the layout is the same and only the letter shapes differ.
+- The PNG is the reference rendering. Its text is set in Arial, or, where Arial is not installed,
+  in Liberation Sans, which has the same character widths. In the PDF, text is set in whatever
+  font fontconfig substitutes for Arial (on Linux with the URW base 35 fonts installed, Nimbus
+  Sans), which has the same widths, so the layout is the same and only the letter shapes differ.
   Each PDF also records the time it was written, so PDFs from two runs differ in that field;
   everything else, and every PNG and table, is identical between runs.
 
