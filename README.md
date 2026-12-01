@@ -1,5 +1,7 @@
 # WASP-KO megakaryocyte RNA-seq: analysis code
 
+[![DOI](https://zenodo.org/badge/github/1477550599.svg)](https://doi.org/10.5281/zenodo.24709899)
+
 Reproduces the bulk RNA-seq analyses and the Fig. 4 / Fig. S4 panels of
 _[manuscript citation to be added]_. 
 
