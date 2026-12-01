@@ -60,11 +60,6 @@ set_labels <- c(
   MK6 = "MK6: Immune Functions"
 )
 
-# Expected direction of each set (-1 = WT, +1 = KO, NA = none): KO closer to
-# platelet-producing MKs, WT to less mature MKs, and clusters whose themes match
-# the 02_pathways.R results.
-expected_sign <- c(MK1 = NA, MK2 = -1, MK3 = 1, MK4 = 1, MK5 = -1, MK6 = 1)
-
 
 ## fgsea
 # Tested and adjusted on their own, not with the gene sets in 02_pathways.R
@@ -82,7 +77,6 @@ ref_out <- data.frame(
   NES              = ref_fgsea$NES,
   pval             = ref_fgsea$pval,
   padj             = ref_fgsea$padj,
-  expected_sign    = expected_sign[ref_fgsea$pathway],
   enriched_in      = ifelse(ref_fgsea$NES > 0, "KO", "WT"),
   leading_edge_n   = lengths(ref_fgsea$leadingEdge),
   leading_edge     = sapply(ref_fgsea$leadingEdge,
